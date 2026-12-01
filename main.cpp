@@ -163,13 +163,6 @@ void expenseCycle(BalanceSheet& bs)
 
 int main()
 {
-    /*
-    std::vector<std::string> test = {"Alice","Bob","Charlie"};
-    BalanceSheet bs(test);
-    bs.splitExpenseEven("Alice",{"helloe"},100);
-    bs.printBalanceSheet();
-    return 0;
-    */
     BalanceSheet bs;
     while (true)
     {
