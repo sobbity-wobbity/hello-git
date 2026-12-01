@@ -3,7 +3,7 @@
 // i want to represent each person as a struct with debts and credits
 // i will use a hasmap of debts and credit owed
 
-int g_id = 000;
+int g_id = 0;
 
 class Person
 {
@@ -33,7 +33,7 @@ class Person
         total_debt = 0;
     }
 
-    void addRecord(std::string name, int cost)
+    void addRecord(const std::string& name, int cost)
     {
         if (name == this->name) return;
         int prev = balance[name];
@@ -63,11 +63,11 @@ class BalanceSheet
     BalanceSheet() = default;
     BalanceSheet(const std::vector<std::string>& names)
     {
-        for (const std::string name: names)
+        for (const std::string& name: names)
             addPerson(name);
     }
 
-    void addPerson(std::string name)
+    void addPerson(const std::string& name)
     {
         if (name_id_map.find(name)!=name_id_map.end()) return;
         Person p(name);
@@ -75,7 +75,7 @@ class BalanceSheet
         balance_sheet[p.id] = p;
     }
 
-    void splitExpenseEven(std::string paid_by, std::vector<std::string>& split_among, int cost)
+    void splitExpenseEven(const std::string& paid_by, std::vector<std::string>& split_among, int cost)
     {
 
         addPerson(paid_by);
@@ -130,7 +130,7 @@ int main()
 {
     std::vector<std::string> test = {"Alice","Bob","Charlie"};
     BalanceSheet bs(test);
-    bs.splitExpenseEven("Alice",test, 100);
+    bs.splitExpenseEven("Alice",test,100);
     bs.printBalanceSheet();
     return 0;
 }
