@@ -75,7 +75,7 @@ class BalanceSheet
         balance_sheet[p.id] = p;
     }
 
-    void splitExpenseEven(const std::string& paid_by, std::vector<std::string>& split_among, int cost)
+    void splitExpenseEven(const std::string& paid_by, const std::vector<std::string>& split_among, int cost)
     {
 
         addPerson(paid_by);
@@ -126,11 +126,63 @@ class BalanceSheet
 
 };
 
+void expenseCycle(BalanceSheet& bs)
+{
+    std::cout<<"Who payed?: ";
+    std::string payer; 
+    std::getline(std::cin,payer);
+    
+    std::cout<<"Whats the Amount?: ";
+    std::string amount; int amt;
+    std::getline(std::cin,amount);
+
+    std::stringstream ss_amt(amount);
+    if (!(ss_amt>>amt) || amt<=0) 
+    {
+        std::cout<<"Invalid amount"<<std::endl;
+        return;
+    }
+
+    std::cout<<"Split among?: ";
+    std::string namelist;
+    std::getline(std::cin,namelist);
+
+    std::stringstream ss_name(namelist);
+    std::vector<std::string> split_among;
+    std::string names;
+
+    while (ss_name>>names) split_among.push_back(names);
+
+    if (payer.empty() || split_among.empty())
+    {
+        std::cout<<"Plz enter a payer and/or list of people"<<std::endl;
+        return;
+    }
+    bs.splitExpenseEven(payer,split_among,amt);
+}
+
 int main()
 {
+    /*
     std::vector<std::string> test = {"Alice","Bob","Charlie"};
     BalanceSheet bs(test);
-    bs.splitExpenseEven("Alice",test,100);
+    bs.splitExpenseEven("Alice",{"helloe"},100);
     bs.printBalanceSheet();
     return 0;
+    */
+    BalanceSheet bs;
+    while (true)
+    {
+        std::cout << "\n1) Add expense\n2) Show balances\n3) Quit\n> ";
+        std::string choice;
+        if (!std::getline(std::cin, choice)) break;   // stops on end of input
+
+        if (choice == "1") expenseCycle(bs);
+        else if (choice == "2") bs.printBalanceSheet();
+        else if (choice == "3") break;
+        else std::cout << "Unknown option\n";
+    }
+    return 0;
+
+
 }
